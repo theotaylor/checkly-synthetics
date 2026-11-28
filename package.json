@@ -1,0 +1,21 @@
+{
+  "name": "checkly-synthetics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic monitoring for our sites and APIs, managed as code with the Checkly CLI",
+  "scripts": {
+    "test:local": "playwright test",
+    "test:checkly": "checkly test",
+    "deploy": "checkly deploy",
+    "deploy:preview": "checkly deploy --preview"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^22.20.7",
+    "checkly": "^10.5.0",
+    "dotenv": "^18.0.10",
+    "jiti": "^2.7.0",
+    "typescript": "^5.9.3"
+  }
+}

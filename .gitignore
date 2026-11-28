@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+blob-report/
+.checkly/
+.DS_Store
+# private working notes, not part of the customer repo
+notes/

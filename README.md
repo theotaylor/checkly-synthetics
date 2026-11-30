@@ -95,15 +95,21 @@ Each check is tied to the user's `id`, so reordering the file changes nothing.
 
 **`shop-checkout.spec.ts`** (automationexercise.com)
 
+Running the original test failed in these places:
+
 | Problem | Effect | Fix |
 |---|---|---|
-| `expect(x).toBeVisible` was missing `await` and `()` | The assertions never ran, so the test could pass without checking anything | `await expect(x).toBeVisible()` |
-| The `Products` link name had a broken leading character | The link was never found | Match on `'Products'` |
-| "Continue Shopping" is a button, not a link | It was never found | `getByRole('button', …)` |
-| The checkout pop-up link is "Register / Login", not "Register / Signup" | It was never found | Use the real text |
-| "Add to cart" was clicked before the page finished loading | The click did nothing, so the "Added!" pop-up never opened | Wait for the page to load first |
-| The consent banner was checked once with `isVisible()`, which doesn't wait | Flaky: the banner can appear late and block clicks. It shows from EU locations. | `page.addLocatorHandler()` dismisses it whenever it appears |
-| Full-screen Google ads on the site | Random failures | Ad domains are blocked during the test |
+| `expect(x).toBeVisible` was missing `await` and `()` | The assertions never ran, so the test didn't wait for the Products page. It sometimes clicked "Add to cart" while still on the homepage, where that product appears twice, and failed with a strict mode violation. | `await expect(x).toBeVisible()` |
+| "Continue Shopping" is a button, not a link | It was never found, so the test timed out | `getByRole('button', …)` |
+| The checkout pop-up link is "Register / Login", not "Register / Signup" | It would never be found | Use the real text |
+
+These changes make the test more reliable rather than fixing a failure we saw:
+
+| Change | Why |
+|---|---|
+| Wait for the page to finish loading before clicking "Add to cart" | While I was fixing the test, a click made before the page's scripts loaded did nothing and the "Added!" pop-up didn't open |
+| Dismiss the consent banner with `page.addLocatorHandler()` instead of a one-off `isVisible()` check | `isVisible()` doesn't wait, so it can miss a banner that appears a moment later. The handler dismisses it whenever it shows up. |
+| Block ad domains during the test | The site loads a lot of Google ads, including full-screen ones that can cover the page |
 
 **`pokemon-type.spec.ts`** (PokeAPI)
 

@@ -27,7 +27,6 @@ export function createUserApiCheck(user: User, group: CheckGroupV2): ApiCheck {
       url: user.profile_url,
       headers: [{ key: 'Authorization', value: 'Bearer {{API_TOKEN}}' }],
       followRedirects: true,
-      skipSSL: false,
       assertions: [
         AssertionBuilder.statusCode().equals(200),
         AssertionBuilder.jsonBody('$.id').equals(user.id),

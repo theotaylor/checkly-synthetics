@@ -66,10 +66,10 @@ npx checkly login                 # opens a browser to log in to your Checkly ac
 Then store the API token in Checkly as a **secret** environment variable. Its value is hidden in the Checkly UI and in check results, and it never goes in this repo:
 
 ```bash
-npx checkly env add API_TOKEN <your-token> --secret
+npx checkly env add API_TOKEN --secret      # asks for the value in a hidden prompt
 ```
 
-Store only the token, without the word `Bearer`. To replace the token later (for example after rotating it), run `npx checkly env update API_TOKEN <new-token> --secret`.
+Paste only the token, without the word `Bearer`. Leaving the value off the command line keeps it out of your shell history. To replace the token later (for example after rotating it), run `npx checkly env update API_TOKEN --secret`.
 
 ## Everyday use
 

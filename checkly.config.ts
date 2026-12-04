@@ -13,7 +13,6 @@ export default defineConfig({
     runtimeId: '2026.04',
     // The CLI loads every *.check.ts file under checks/ to find checks and groups.
     checkMatch: 'checks/**/*.check.ts',
-    ignoreDirectoriesMatch: [],
   },
   cli: {
     runLocation: 'eu-west-1',

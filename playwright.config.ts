@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test'
 // runs as its own check (see checks/playwright-checks.check.ts).
 export default defineConfig({
   testDir: './checks/playwright',
+  // Same files that Checkly turns into checks, so local runs match Checkly.
+  testMatch: '**/*.spec.ts',
   timeout: 60_000,
   retries: 0,
   reporter: 'list',

@@ -7,7 +7,7 @@ Everything in Checkly (checks, groups and alerts) is defined here, and `npx chec
 
 | Group | Checks | Runs every |
 |---|---|---|
-| **Playwright checks** | `shop-checkout.spec.ts` (Browser check), `pokemon-type.spec.ts` (Multistep check) | 10 min |
+| **Playwright checks** | `shop-checkout.spec.ts` (Browser check), `pokemon-type.multistep.spec.ts` (Multistep check) | 10 min |
 | **User API checks** | One API check per user in `checks/data/users.json` | 5 min |
 
 All checks run from **eu-west-1** (Ireland) and **us-east-1** (N. Virginia). A failed run is retried once from the other location before it counts as failed.
@@ -40,10 +40,8 @@ checkly.config.ts                  project-wide settings (runtime, default locat
 playwright.config.ts               only used to run the tests on your own machine
 checks/
 ├── playwright/                    ← all Playwright tests live here
-│   ├── browser/                   tests that use a browser (`page`)        → Browser checks
-│   │   └── shop-checkout.spec.ts
-│   └── multistep/                 tests that only call APIs (`request`)    → Multistep checks
-│       └── pokemon-type.spec.ts
+│   ├── shop-checkout.spec.ts             uses a browser (`page`)       → Browser check
+│   └── pokemon-type.multistep.spec.ts    only calls APIs (`request`)   → Multistep check
 ├── playwright-checks.check.ts     "Playwright checks" group: turns each test above into a check
 ├── data/users.json                ← the users to monitor
 ├── api-checks.check.ts            "User API checks" group: one check per user in users.json
@@ -83,7 +81,7 @@ Paste only the token, without the word `Bearer`. Leaving the value off the comma
 Run `npx checkly test` before you deploy. It runs the same checks in the Checkly cloud, so you find problems before they turn into alerts.
 
 ### Add a new Playwright test
-1. Put the file in `checks/playwright/browser/` if it uses a browser (`page`), or in `checks/playwright/multistep/` if it only calls APIs (`request`). Name it `*.spec.ts`.
+1. Add a file to `checks/playwright/` and name it `*.spec.ts`. If the test only calls APIs (the `request` fixture, no `page`), name it `*.multistep.spec.ts` instead. It then runs as a Multistep check, which does not start a browser. (A `page` test with this suffix fails on Checkly, so keep the suffix for `request`-only tests.)
 2. Run it with `npm run test:local`, then `npx checkly test`.
 3. Run `npx checkly deploy`. The new check appears in the **Playwright checks** group with alerts already configured.
 

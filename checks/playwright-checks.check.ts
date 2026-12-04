@@ -3,8 +3,8 @@ import { emailChannel } from './alert-channels'
 
 // Every *.spec.ts file in checks/playwright/ becomes its own check in this
 // group on the next `npx checkly deploy`:
-//   browser/    tests that use a browser (`page`)  -> Browser Checks
-//   multistep/  tests that only call APIs (`request`) -> Multistep Checks
+//   *.multistep.spec.ts  tests that only call APIs (`request`) -> Multistep Checks
+//   any other *.spec.ts  tests that use a browser (`page`)     -> Browser Checks
 export const playwrightGroup = new CheckGroupV2('playwright-checks-group', {
   name: 'Playwright checks',
   activated: true,
@@ -25,9 +25,9 @@ export const playwrightGroup = new CheckGroupV2('playwright-checks-group', {
     sameRegion: false,
   }),
   browserChecks: {
-    testMatch: 'playwright/browser/**/*.spec.ts',
+    testMatch: 'playwright/**/!(*.multistep).spec.ts',
   },
   multiStepChecks: {
-    testMatch: 'playwright/multistep/**/*.spec.ts',
+    testMatch: 'playwright/**/*.multistep.spec.ts',
   },
 })
